@@ -1,0 +1,363 @@
+# Queries that make useful report figures. Entries with a source are adapted from the
+# BloodHound Query Library (MIT, see THIRD_PARTY_NOTICES.md).
+#
+# {abuse} and {abuse_az} expand to the relationships BloodHound v9.11.2 uses for pathfinding.
+# {name} is the object ID of the argument given on the command line.
+
+abuse = """
+Owns|GenericAll|GenericWrite|WriteOwner|WriteDacl|MemberOf|ForceChangePassword|\
+AllExtendedRights|AddMember|HasSession|GPLink|AllowedToDelegate|CoerceToTGT|AllowedToAct|\
+AdminTo|CanPSRemote|CanRDP|ExecuteDCOM|HasSIDHistory|AddSelf|DCSync|ReadLAPSPassword|\
+ReadGMSAPassword|DumpSMSAPassword|AddAllowedToAct|WriteSPN|AddKeyCredentialLink|\
+SyncLAPSPassword|WriteAccountRestrictions|WriteGPLink|GoldenCert|ADCSESC1|ADCSESC3|ADCSESC4|\
+ADCSESC6a|ADCSESC6b|ADCSESC9a|ADCSESC9b|ADCSESC10a|ADCSESC10b|ADCSESC13|ADCSESC16|\
+SyncedToADUser|CoerceAndRelayNTLMToSMB|CoerceAndRelayNTLMToADCS|CoerceAndRelayNTLMToADCSRPC|\
+WriteOwnerLimitedRights|OwnsLimitedRights|ClaimSpecialIdentity|CoerceAndRelayNTLMToLDAP|\
+CoerceAndRelayNTLMToLDAPS|HasTrustKeys|WriteAltSecurityIdentities|WritePublicInformation|\
+ManageCA|ManageCertificates|ServerIs|Contains|DCFor|SameForestTrust|SpoofSIDHistory|\
+AbuseTGTDelegation"""
+
+abuse_az = """
+AZAvereContributor|AZContributor|AZGetCertificates|AZGetKeys|AZGetSecrets|AZHasRole|\
+AZMemberOf|AZOwner|AZRunsAs|AZVMContributor|AZAutomationContributor|AZKeyVaultContributor|\
+AZVMAdminLogin|AZAddMembers|AZAddSecret|AZExecuteCommand|AZGlobalAdmin|AZPrivilegedAuthAdmin|\
+AZGrant|AZGrantSelf|AZPrivilegedRoleAdmin|AZResetPassword|AZUserAccessAdministrator|AZOwns|\
+AZCloudAppAdmin|AZAppAdmin|AZAddOwner|AZManagedIdentity|AZAKSContributor|AZNodeResourceGroup|\
+AZWebsiteContributor|AZLogicAppContributor|AZMGAddMember|AZMGAddOwner|AZMGAddSecret|\
+AZMGGrantAppRoles|AZMGGrantRole|SyncedToEntraUser|AZRoleEligible|AZRoleApprover|AZContains|\
+AZAuthenticatesTo"""
+
+# Paths
+
+[query.domain-admins]
+about = "Shortest paths to Domain Admins from non-Tier Zero principals"
+cypher = """
+MATCH p=shortestPath((s:Base)-[:{abuse}*1..]->(t:Group))
+WHERE t.objectid ENDS WITH '-512' AND s<>t
+AND (s:User OR s:Computer OR s:Group) AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.owned]
+about = "Shortest paths to Domain Admins from owned objects"
+cypher = """
+MATCH p=shortestPath((s:Tag_Owned)-[:{abuse}*1..]->(t:Group))
+WHERE t.objectid ENDS WITH '-512' AND s<>t
+RETURN p LIMIT 1000"""
+
+[query.kerberoastable]
+about = "Shortest paths to Domain Admins from Kerberoastable users"
+cypher = """
+MATCH p=shortestPath((s:User)-[:{abuse}*1..]->(t:Group))
+WHERE s.hasspn = true AND s.enabled = true AND NOT s.objectid ENDS WITH '-502'
+AND t.objectid ENDS WITH '-512'
+RETURN p LIMIT 1000"""
+
+[query.asrep]
+about = "Shortest paths to Domain Admins from AS-REP roastable users"
+cypher = """
+MATCH p=shortestPath((s:User)-[:{abuse}*1..]->(t:Group))
+WHERE s.dontreqpreauth = true AND s.enabled = true
+AND t.objectid ENDS WITH '-512'
+RETURN p LIMIT 1000"""
+
+[query.domain-users]
+about = "Shortest paths to Tier Zero from Domain Users"
+source = "SpecterOps"
+cypher = """
+MATCH p=shortestPath((s:Group)-[:{abuse}*1..]->(t:Tag_Tier_Zero))
+WHERE s.objectid ENDS WITH '-513' AND s<>t
+RETURN p LIMIT 1000"""
+
+[query.unconstrained]
+about = "Shortest paths to non-Tier Zero computers with unconstrained delegation"
+source = "SpecterOps"
+cypher = """
+MATCH p=shortestPath((s:Base)-[:{abuse}*1..]->(t:Computer))
+WHERE t.unconstraineddelegation = true AND NOT t:Tag_Tier_Zero AND s<>t
+RETURN p LIMIT 1000"""
+
+
+# Rights over one object. NAME is the object to look at.
+
+[query.controls]
+about = "Objects NAME has direct control over"
+name_is = "start"
+cypher = """
+MATCH p=(s:Base)-[:GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns|AllExtendedRights|\
+ForceChangePassword|AddMember|AddSelf|AddKeyCredentialLink|WriteSPN|AllowedToDelegate|AddAllowedToAct|\
+AdminTo|DCSync|ReadLAPSPassword|ReadGMSAPassword]->(:Base)
+WHERE s.objectid = '{name}'
+RETURN p LIMIT 1000"""
+
+[query.controlled-by]
+about = "Principals with direct control over NAME"
+name_is = "target"
+cypher = """
+MATCH p=(:Base)-[:GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns|AllExtendedRights|\
+ForceChangePassword|AddMember|AddSelf|AddKeyCredentialLink|WriteSPN|AllowedToDelegate|AddAllowedToAct|\
+AdminTo|DCSync|ReadLAPSPassword|ReadGMSAPassword]->(t:Base)
+WHERE t.objectid = '{name}'
+RETURN p LIMIT 1000"""
+
+
+# Dangerous rights
+
+[query.dcsync]
+about = "Principals with DCSync rights"
+cypher = """
+MATCH p=(:Base)-[:DCSync|AllExtendedRights|GenericAll]->(:Domain)
+RETURN p LIMIT 1000"""
+
+[query.local-admin]
+about = "Computers where default groups have local admin"
+cypher = """
+MATCH p=(s:Group)-[:AdminTo]->(:Computer)
+WHERE s.objectid ENDS WITH '-513' OR s.objectid ENDS WITH '-515'
+OR s.objectid ENDS WITH 'S-1-1-0' OR s.objectid ENDS WITH 'S-1-5-11'
+RETURN p LIMIT 1000"""
+
+[query.sessions]
+about = "Domain Admin sessions on computers"
+cypher = """
+MATCH p=(:Computer)-[:HasSession]->(:User)-[:MemberOf*1..]->(g:Group)
+WHERE g.objectid ENDS WITH '-512'
+RETURN p LIMIT 1000"""
+
+[query.default-groups]
+about = "Rights held by default groups (Domain Users, Everyone, etc.)"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Group)-[r:{abuse}]->(:Base)
+WHERE (s.objectid ENDS WITH '-513' OR s.objectid ENDS WITH '-515'
+OR s.objectid ENDS WITH 'S-1-5-11' OR s.objectid ENDS WITH 'S-1-1-0'
+OR s.objectid ENDS WITH 'S-1-5-7' OR s.objectid ENDS WITH 'S-1-5-32-545'
+OR s.objectid ENDS WITH 'S-1-5-32-546')
+AND NOT r:MemberOf AND NOT r:ClaimSpecialIdentity
+RETURN p LIMIT 1000"""
+
+[query.rdp]
+about = "Computers Domain Users can RDP to"
+source = "SpecterOps"
+cypher = """
+MATCH p=(s:Group)-[:CanRDP]->(:Computer)
+WHERE s.objectid ENDS WITH '-513'
+RETURN p LIMIT 1000"""
+
+[query.tier-zero-admins]
+about = "Principals with local admin on Tier Zero computers"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:AdminTo]->(t:Computer)
+WHERE t:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.tier-zero-owners]
+about = "Non-Tier Zero owners of Tier Zero objects"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:Owns|OwnsLimitedRights]->(t:Base)
+WHERE t:Tag_Tier_Zero AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.shadow-credentials]
+about = "Principals that can write shadow credentials on Tier Zero objects"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:AddKeyCredentialLink]->(t:Base)
+WHERE t:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.laps]
+about = "Non-Tier Zero principals that can read LAPS passwords"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:ReadLAPSPassword|AllExtendedRights|GenericAll|SyncLAPSPassword]->(c:Computer)
+WHERE c.haslaps = true AND c.enabled = true AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.gmsa]
+about = "Non-Tier Zero principals that can read gMSA passwords"
+source = "Martin Sohn Christensen, crusher"
+cypher = """
+MATCH p=(s:Base)-[:MemberOf*0..]->(:Base)-[:ReadGMSAPassword|GenericAll|GenericWrite|WriteOwner|WriteDacl]->(t:Base)
+WHERE s<>t AND t.gmsa = true AND t.enabled = true AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.gpo]
+about = "Non-Tier Zero principals that can link GPOs to Tier Zero domains and OUs"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:WriteGPLink|GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns]->(t:Base)
+WHERE (t:Domain OR t:OU) AND t:Tag_Tier_Zero AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.adminsdholder]
+about = "Non-Tier Zero groups with control of AdminSDHolder"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Group)-[:{abuse}]->(t:Container)
+WHERE NOT s:Tag_Tier_Zero AND t.name STARTS WITH 'ADMINSDHOLDER@'
+RETURN p LIMIT 1000"""
+
+[query.exchange]
+about = "Exchange groups with control of Tier Zero objects"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Group)-[:WriteDacl|ForceChangePassword|AddMember]->(t:Base)
+WHERE s.name STARTS WITH 'EXCHANGE ' AND t:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.badsuccessor]
+about = "Non-Tier Zero principals with BadSuccessor (dMSA) rights"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH (dc:Computer)
+WHERE dc.isdc = true AND dc.operatingsystem CONTAINS '2025'
+MATCH (m:User)
+WHERE m.gmsa = true
+MATCH p=(ou:OU)<-[:WriteDacl|Owns|GenericAll|WriteOwner]-(s:Base)
+WHERE ou.domain = dc.domain AND ou.domain = m.domain AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+[query.sid-history]
+about = "Non-Tier Zero accounts with Tier Zero SID history"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:HasSIDHistory]->(t:Base)
+WHERE t:Tag_Tier_Zero AND NOT s:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+
+# Delegation and relay
+
+[query.delegation]
+about = "Constrained and resource-based constrained delegation"
+cypher = """
+MATCH p=(:Base)-[:AllowedToDelegate|AllowedToAct|AddAllowedToAct]->(:Base)
+RETURN p LIMIT 1000"""
+
+[query.ntlm-relay]
+about = "NTLM coercion and relay edges (SMB, LDAP, ADCS)"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:CoerceAndRelayNTLMToLDAP|CoerceAndRelayNTLMToLDAPS|CoerceAndRelayNTLMToADCS|CoerceAndRelayNTLMToSMB]->(:Base)
+RETURN p LIMIT 1000"""
+
+
+# Certificate services
+
+[query.adcs]
+about = "ADCS escalation edges (ESC1 to ESC16, Golden Certificate)"
+cypher = """
+MATCH p=(:Base)-[:ADCSESC1|ADCSESC3|ADCSESC4|ADCSESC6a|ADCSESC6b|ADCSESC9a|ADCSESC9b|\
+ADCSESC10a|ADCSESC10b|ADCSESC13|ADCSESC16|GoldenCert]->(:Base)
+RETURN p LIMIT 1000"""
+
+[query.esc1]
+about = "Enrollment rights on ESC1 templates"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:Enroll|GenericAll|AllExtendedRights]->(ct:CertTemplate)-[:PublishedTo]->(:EnterpriseCA)
+WHERE ct.enrolleesuppliessubject = true AND ct.authenticationenabled = true
+AND ct.requiresmanagerapproval = false
+AND (ct.authorizedsignatures = 0 OR ct.schemaversion = 1)
+RETURN p LIMIT 1000"""
+
+[query.esc7]
+about = "CA administrators and managers (ESC7)"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:ManageCertificates|ManageCA]->(:EnterpriseCA)
+RETURN p LIMIT 1000"""
+
+[query.esc8]
+about = "Enrollment rights on templates published to CAs with vulnerable web enrollment (ESC8)"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:Enroll|GenericAll|AllExtendedRights]->(:CertTemplate)-[:PublishedTo]->(ca:EnterpriseCA)
+WHERE ca.hasvulnerableendpoint = true
+RETURN p LIMIT 1000"""
+
+[query.esc15]
+about = "Enrollment rights on ESC15 templates"
+source = "Jonas Bülow Knudsen"
+cypher = """
+MATCH p=(:Base)-[:Enroll|AllExtendedRights]->(ct:CertTemplate)-[:PublishedTo]->(:EnterpriseCA)-[:TrustedForNTAuth]->(:NTAuthStore)-[:NTAuthStoreFor]->(:Domain)
+WHERE ct.enrolleesuppliessubject = true AND ct.authenticationenabled = false
+AND ct.requiresmanagerapproval = false AND ct.schemaversion = 1
+RETURN p LIMIT 1000"""
+
+[query.pki]
+about = "PKI hierarchy"
+source = "SpecterOps"
+cypher = """
+MATCH p=()-[:HostsCAService|IssuedSignedBy|EnterpriseCAFor|RootCAFor|TrustedForNTAuth|NTAuthStoreFor*1..]->(:Domain)
+RETURN p LIMIT 1000"""
+
+
+# Domain structure
+
+[query.admins]
+about = "Domain Admins members, including nested groups"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Base)-[:MemberOf*1..]->(t:Group)
+WHERE t.objectid ENDS WITH '-512'
+RETURN p LIMIT 1000"""
+
+[query.trusts]
+about = "Domain and forest trusts"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:Domain)-[:SameForestTrust|CrossForestTrust]->(:Domain)
+RETURN p LIMIT 1000"""
+
+[query.foreign-admins]
+about = "Tier Zero group members from other domains"
+source = "Martin Sohn Christensen"
+cypher = """
+MATCH p=(s:Base)-[:MemberOf]->(t:Group)
+WHERE s.domainsid <> t.domainsid AND t:Tag_Tier_Zero
+RETURN p LIMIT 1000"""
+
+
+# Entra ID and Azure
+
+[query.entra]
+about = "Shortest paths to Entra Tier Zero from Entra users"
+source = "SpecterOps"
+cypher = """
+MATCH p=shortestPath((s:AZUser)-[:{abuse_az}*1..]->(t:AZBase))
+WHERE t:Tag_Tier_Zero AND s<>t
+RETURN p LIMIT 1000"""
+
+[query.entra-admins]
+about = "Members of privileged Entra roles"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:AZBase)-[:AZHasRole|AZMemberOf*1..2]->(t:AZRole)
+WHERE t.name =~ '(?i)^(Global Administrator|User Administrator|Cloud Application Administrator|Authentication Policy Administrator|Exchange Administrator|Helpdesk Administrator|Privileged Authentication Administrator|Privileged Role Administrator).*$'
+RETURN p LIMIT 1000"""
+
+[query.entra-synced-admins]
+about = "Synced on-premises users with privileged Entra roles"
+source = "SpecterOps"
+cypher = """
+MATCH p=(:User)-[:SyncedToEntraUser]->(:AZUser)-[:AZHasRole|AZMemberOf*1..2]->(t:AZRole)
+WHERE t.name =~ '(?i)^(Global Administrator|User Administrator|Cloud Application Administrator|Authentication Policy Administrator|Exchange Administrator|Helpdesk Administrator|Privileged Authentication Administrator|Privileged Role Administrator).*$'
+RETURN p LIMIT 1000"""
+
+[query.entra-app-owners]
+about = "Owners of Entra applications"
+source = "Daniel Scheidt"
+cypher = """
+MATCH p=(:AZBase)-[:AZOwns]->(:AZApp)
+RETURN p LIMIT 1000"""
+
+[query.azure-subscriptions]
+about = "Shortest paths to Azure subscriptions"
+source = "SpecterOps"
+cypher = """
+MATCH p=shortestPath((s:AZBase)-[:{abuse_az}*1..]->(t:AZSubscription))
+WHERE s<>t
+RETURN p LIMIT 1000"""

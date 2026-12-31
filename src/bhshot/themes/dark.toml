@@ -1,0 +1,12 @@
+# Dark background theme.
+extends = "report"
+
+[colors]
+background = "#15181c"
+text = "#eceef0"
+muted = "#9aa3ad"
+node = "#59636f"
+start = "#3f86c4"
+target = "#d9483b"
+edge = "#c3c9d0"
+edge_structural = "#6b7480"

@@ -1,0 +1,140 @@
+{
+ "data": {
+  "nodes": {
+   "1": {
+    "label": "M.ALVAREZ@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1100",
+    "isTierZero": false,
+    "isOwnedObject": true,
+    "properties": {
+     "name": "M.ALVAREZ@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1100",
+     "samaccountname": "m.alvarez"
+    }
+   },
+   "2": {
+    "label": "HELPDESK@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1101",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "HELPDESK@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1101",
+     "samaccountname": "Helpdesk"
+    }
+   },
+   "3": {
+    "label": "SVC_BACKUP@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1102",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "SVC_BACKUP@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1102",
+     "samaccountname": "svc_backup"
+    }
+   },
+   "4": {
+    "label": "FS01.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1103",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "FS01.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1103",
+     "samaccountname": "FS01$"
+    }
+   },
+   "5": {
+    "label": "T.OKAFOR-ADM@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1104",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "T.OKAFOR-ADM@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1104",
+     "samaccountname": "t.okafor-adm"
+    }
+   },
+   "6": {
+    "label": "DOMAIN ADMINS@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1105",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "DOMAIN ADMINS@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1105",
+     "samaccountname": "Domain Admins"
+    }
+   }
+  },
+  "edges": [
+   {
+    "source": "1",
+    "target": "2",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "2",
+    "target": "3",
+    "kind": "ForceChangePassword",
+    "label": "ForceChangePassword"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "AdminTo",
+    "label": "AdminTo"
+   },
+   {
+    "source": "4",
+    "target": "5",
+    "kind": "HasSession",
+    "label": "HasSession"
+   },
+   {
+    "source": "5",
+    "target": "6",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   }
+  ]
+ }
+}

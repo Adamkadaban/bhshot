@@ -1,0 +1,37 @@
+# Default theme.
+
+[colors]
+background = "#ffffff"      # or "none" for transparent
+text = "#1b1f24"
+muted = "#646c76"
+node = "#4a525c"
+icon = "#ffffff"
+start = "#1d5f99"
+target = "#b42318"
+edge = "#3b424b"            # abusable relationships
+edge_structural = "#9aa2ac" # structural relationships (MemberOf, Contains, etc.)
+
+# Per-type node colours:
+# [kinds]
+# User = "#3f7d58"
+
+[text]
+font = "IBM Plex Sans"      # font family or path to .ttf/.otf
+name = 9.0                  # pt
+detail = 7.5
+edge = 7.5
+
+[node]
+shape = "circle"            # circle, square or ring
+size = 28.0
+detail = "kind"             # subtitle: "kind" or "none"
+
+[edge]
+width = 1.1
+
+[figure]
+max_width = "6.5in"
+max_height = "8.5in"
+padding = 8.0
+border = "none"             # hex colour or "none"
+dpi = 300

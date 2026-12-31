@@ -1,0 +1,43 @@
+# BloodHound CE node colours on a white background.
+extends = "report"
+
+[colors]
+icon = "#000000"
+node = "#c9ced4"
+
+[node]
+shape = "ring"
+
+[kinds]
+User = "#17e625"
+Group = "#dbe617"
+Computer = "#e67873"
+Domain = "#17e6b9"
+GPO = "#998efd"
+AIACA = "#9769f0"
+RootCA = "#6968e8"
+EnterpriseCA = "#4696e9"
+NTAuthStore = "#d575f5"
+CertTemplate = "#b153f3"
+IssuancePolicy = "#99b2dd"
+OU = "#ffaa00"
+Container = "#f79a78"
+AZUser = "#34d2eb"
+AZGroup = "#f57c9b"
+AZTenant = "#54f2f2"
+AZSubscription = "#d2cca1"
+AZResourceGroup = "#89bd9e"
+AZVM = "#f9ada0"
+AZWebApp = "#4696e9"
+AZLogicApp = "#9ee047"
+AZAutomationAccount = "#f4ba44"
+AZFunctionApp = "#f4ba44"
+AZContainerRegistry = "#0885d7"
+AZManagedCluster = "#326ce5"
+AZDevice = "#b18fcf"
+AZKeyVault = "#ed658c"
+AZApp = "#03fc84"
+AZVMScaleSet = "#007cd0"
+AZServicePrincipal = "#c1d6d6"
+AZRole = "#ed8537"
+AZManagementGroup = "#bd93d8"

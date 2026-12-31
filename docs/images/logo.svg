@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="bhshot">
+  <g fill="none" stroke="#7d8794" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 34V18A10 10 0 0 1 18 8H34M94 8H110A10 10 0 0 1 120 18V34M120 94V110A10 10 0 0 1 110 120H94M34 120H18A10 10 0 0 1 8 110V94"/>
+    <path d="M40 64C62 64 60 40 82 40M40 64C62 64 60 88 82 88" stroke-width="6"/>
+  </g>
+  <circle cx="38" cy="64" r="14" fill="#2f7abf"/>
+  <circle cx="88" cy="40" r="14" fill="#7d8794"/>
+  <circle cx="88" cy="88" r="14" fill="#cf3527"/>
+</svg>

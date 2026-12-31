@@ -1,0 +1,118 @@
+{
+ "data": {
+  "nodes": {
+   "1": {
+    "label": "B.CHAN@NORTH.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1100",
+    "isTierZero": false,
+    "isOwnedObject": true,
+    "properties": {
+     "name": "B.CHAN@NORTH.EXAMPLE",
+     "domain": "NORTH.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1100",
+     "samaccountname": "b.chan"
+    }
+   },
+   "2": {
+    "label": "SHARED SERVICES@NORTH.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1101",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "SHARED SERVICES@NORTH.EXAMPLE",
+     "domain": "NORTH.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1101",
+     "samaccountname": "Shared Services"
+    }
+   },
+   "3": {
+    "label": "APP OWNERS@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1102",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "APP OWNERS@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1102",
+     "samaccountname": "App Owners"
+    }
+   },
+   "4": {
+    "label": "APP01.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1103",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "APP01.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1103",
+     "samaccountname": "APP01$"
+    }
+   }
+  },
+  "edges": [
+   {
+    "source": "1",
+    "target": "2",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "2",
+    "target": "3",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "GenericWrite",
+    "label": "GenericWrite"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "WriteDacl",
+    "label": "WriteDacl"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "WriteOwner",
+    "label": "WriteOwner"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "AddAllowedToAct",
+    "label": "AddAllowedToAct"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "AllExtendedRights",
+    "label": "AllExtendedRights"
+   }
+  ]
+ }
+}

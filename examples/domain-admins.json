@@ -1,0 +1,405 @@
+{
+ "data": {
+  "nodes": {
+   "1": {
+    "label": "J.KOWALSKI@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1100",
+    "isTierZero": false,
+    "isOwnedObject": true,
+    "properties": {
+     "name": "J.KOWALSKI@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1100",
+     "samaccountname": "j.kowalski"
+    }
+   },
+   "2": {
+    "label": "K.LARSEN@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1101",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "K.LARSEN@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1101",
+     "samaccountname": "k.larsen"
+    }
+   },
+   "3": {
+    "label": "IT SUPPORT@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1102",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "IT SUPPORT@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1102",
+     "samaccountname": "IT Support"
+    }
+   },
+   "4": {
+    "label": "SVC_DEPLOY@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1103",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "SVC_DEPLOY@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1103",
+     "samaccountname": "svc_deploy"
+    }
+   },
+   "6": {
+    "label": "JUMP01.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1104",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "JUMP01.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1104",
+     "samaccountname": "JUMP01$"
+    }
+   },
+   "7": {
+    "label": "SQL01.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1105",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "SQL01.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1105",
+     "samaccountname": "SQL01$"
+    }
+   },
+   "8": {
+    "label": "T.OKAFOR-ADM@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1106",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "T.OKAFOR-ADM@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1106",
+     "samaccountname": "t.okafor-adm"
+    }
+   },
+   "9": {
+    "label": "DOMAIN ADMINS@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1107",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "DOMAIN ADMINS@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1107",
+     "samaccountname": "Domain Admins"
+    }
+   },
+   "12": {
+    "label": "SVC_SCAN@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1108",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "SVC_SCAN@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1108",
+     "samaccountname": "svc_scan"
+    }
+   },
+   "13": {
+    "label": "S.NOVAK-ADM@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1109",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "S.NOVAK-ADM@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1109",
+     "samaccountname": "s.novak-adm"
+    }
+   },
+   "h0": {
+    "label": "A.BISHOP@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1110",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "A.BISHOP@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1110",
+     "samaccountname": "a.bishop"
+    }
+   },
+   "h1": {
+    "label": "C.DIMITROV@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1111",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "C.DIMITROV@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1111",
+     "samaccountname": "c.dimitrov"
+    }
+   },
+   "h2": {
+    "label": "D.EZE@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1112",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "D.EZE@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1112",
+     "samaccountname": "d.eze"
+    }
+   },
+   "h3": {
+    "label": "F.GUPTA@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1113",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "F.GUPTA@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1113",
+     "samaccountname": "f.gupta"
+    }
+   },
+   "h4": {
+    "label": "N.ORTIZ@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1114",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "N.ORTIZ@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1114",
+     "samaccountname": "n.ortiz"
+    }
+   },
+   "h5": {
+    "label": "R.SATO@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1115",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "R.SATO@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1115",
+     "samaccountname": "r.sato"
+    }
+   },
+   "10": {
+    "label": "WORKSTATION ADMINS@CORP.EXAMPLE",
+    "kind": "Group",
+    "kinds": [
+     "Base",
+     "Group"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1116",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "WORKSTATION ADMINS@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1116",
+     "samaccountname": "Workstation Admins"
+    }
+   }
+  },
+  "edges": [
+   {
+    "source": "1",
+    "target": "3",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "2",
+    "target": "3",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "GenericAll",
+    "label": "GenericAll"
+   },
+   {
+    "source": "3",
+    "target": "4",
+    "kind": "GenericWrite",
+    "label": "GenericWrite"
+   },
+   {
+    "source": "4",
+    "target": "6",
+    "kind": "AdminTo",
+    "label": "AdminTo"
+   },
+   {
+    "source": "6",
+    "target": "8",
+    "kind": "HasSession",
+    "label": "HasSession"
+   },
+   {
+    "source": "8",
+    "target": "9",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "12",
+    "target": "7",
+    "kind": "AdminTo",
+    "label": "AdminTo"
+   },
+   {
+    "source": "7",
+    "target": "8",
+    "kind": "HasSession",
+    "label": "HasSession"
+   },
+   {
+    "source": "h0",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "h1",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "h2",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "h3",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "h4",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "h5",
+    "target": "10",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   },
+   {
+    "source": "10",
+    "target": "12",
+    "kind": "ForceChangePassword",
+    "label": "ForceChangePassword"
+   },
+   {
+    "source": "7",
+    "target": "13",
+    "kind": "HasSession",
+    "label": "HasSession"
+   },
+   {
+    "source": "13",
+    "target": "9",
+    "kind": "MemberOf",
+    "label": "MemberOf"
+   }
+  ]
+ }
+}

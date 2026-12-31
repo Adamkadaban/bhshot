@@ -1,0 +1,11 @@
+# Greyscale theme for black-and-white printing.
+extends = "report"
+
+[colors]
+text = "#111111"
+muted = "#5c5c5c"
+node = "#8a8a8a"
+start = "#4d4d4d"
+target = "#000000"
+edge = "#222222"
+edge_structural = "#9c9c9c"

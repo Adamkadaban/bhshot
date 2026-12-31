@@ -1,0 +1,71 @@
+{
+ "data": {
+  "nodes": {
+   "1": {
+    "label": "SVC_SQL@CORP.EXAMPLE",
+    "kind": "User",
+    "kinds": [
+     "Base",
+     "User"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1100",
+    "isTierZero": false,
+    "isOwnedObject": true,
+    "properties": {
+     "name": "SVC_SQL@CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1100",
+     "samaccountname": "svc_sql"
+    }
+   },
+   "2": {
+    "label": "WEB02.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1101",
+    "isTierZero": false,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "WEB02.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1101",
+     "samaccountname": "WEB02$"
+    }
+   },
+   "3": {
+    "label": "DC01.CORP.EXAMPLE",
+    "kind": "Computer",
+    "kinds": [
+     "Base",
+     "Computer"
+    ],
+    "objectId": "S-1-5-21-1004336348-1177238915-682003330-1102",
+    "isTierZero": true,
+    "isOwnedObject": false,
+    "properties": {
+     "name": "DC01.CORP.EXAMPLE",
+     "domain": "CORP.EXAMPLE",
+     "objectid": "S-1-5-21-1004336348-1177238915-682003330-1102",
+     "samaccountname": "DC01$"
+    }
+   }
+  },
+  "edges": [
+   {
+    "source": "1",
+    "target": "3",
+    "kind": "AllowedToDelegate",
+    "label": "AllowedToDelegate"
+   },
+   {
+    "source": "2",
+    "target": "3",
+    "kind": "AllowedToDelegate",
+    "label": "AllowedToDelegate"
+   }
+  ]
+ }
+}
