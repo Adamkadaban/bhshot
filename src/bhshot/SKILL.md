@@ -6,7 +6,7 @@ description: Render Active Directory and Entra graphs from BloodHound CE as PNG,
 # bhshot
 
 Exports BloodHound CE graphs to PNG, PDF, or SVG. Install if missing:
-`uv tool install git+https://github.com/Adamkadaban/bhshot`.
+`uv tool install bhshot`.
 
 ## 1. Select input
 

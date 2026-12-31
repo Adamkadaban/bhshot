@@ -135,6 +135,14 @@ def test_nothing_overlaps_whatever_the_graph(seed, mode):
                 assert not (x0 < a1 - 0.01 and a0 < x1 - 0.01 and y0 < b1 - 0.01 and b0 < y1 - 0.01)
 
 
+def test_leaves_of_a_tree_are_evenly_spaced():
+    graph = example("object-control").fold(4)
+    painter = _Painter(graph, themes.load("report"), Options(), "right-wide", 468)
+    ys = sorted(painter.at[e.target][1] for e in graph.edges)
+    gaps = [b - a for a, b in zip(ys, ys[1:])]
+    assert max(gaps) - min(gaps) < 7, gaps
+
+
 def test_wrapping_loses_no_characters():
     font = themes.load("report").strong
     for name in ("svc_sharepoint_farm_prod", "Exchange Windows Permissions", "x" * 80):

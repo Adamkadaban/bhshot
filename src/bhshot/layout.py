@@ -288,16 +288,17 @@ def _place(rows, links, boxes, gap) -> dict[str, float]:
             settle(i, 0)
         if max(abs(cross[n] - v) for n, v in before.items()) < 0.02:
             break
-    _level_off(rows, links, near, row_of, boxes, cross)
+    _level_off(rows, links, near, row_of, boxes, cross, gap)
     return cross
 
 
-def _level_off(rows, links, near, row_of, boxes, cross) -> None:
+def _level_off(rows, links, near, row_of, boxes, cross, gap) -> None:
     """Snap nearly aligned neighbours to remove slight bends."""
     def move(i, k, goals) -> None:
         row, n = rows[i], rows[i][k]
-        above = cross[row[k - 1]] + boxes[row[k - 1]].below + 2 if k else float("-inf")
-        below = (cross[row[k + 1]] - boxes[row[k + 1]].above - 2
+        space = 2 if n[0] == "\0" else gap - 0.1
+        above = cross[row[k - 1]] + boxes[row[k - 1]].below + space if k else float("-inf")
+        below = (cross[row[k + 1]] - boxes[row[k + 1]].above - space
                  if k + 1 < len(row) else float("inf"))
         for v in sorted(goals, key=lambda v: abs(v - cross[n])):
             if v - boxes[n].above >= above and v + boxes[n].below <= below:
@@ -311,7 +312,7 @@ def _level_off(rows, links, near, row_of, boxes, cross) -> None:
                 move(i, k, [cross[spine[n]]])
     for i, row in enumerate(rows):
         for k, n in enumerate(row):
-            if n in spine or n in spine.values():
+            if n in spine or n in spine.values() or (n[0] != "\0" and len(near[n]) == 1):
                 continue
             move(i, k, [cross[m] for m, _ in near[n]
                         if row_of[m] < i and abs(cross[m] - cross[n]) < 7])

@@ -69,7 +69,10 @@ def draw(graph: Graph, theme: Theme, options: Options) -> Figure:
     if not graph.edges:
         modes = ["grid"]
     else:
-        across = ["right-wide"] if options.list_names else ["right", "right-wide"]
+        # With nothing in the middle, labels beside the nodes make a shorter figure.
+        middle = {e.source for e in graph.edges} & {e.target for e in graph.edges}
+        beside = options.list_names or (len(graph.nodes) > 3 and not middle)
+        across = ["right-wide"] if beside else ["right", "right-wide"]
         modes = {"auto": [*across, "down"], "right": across, "down": ["down"]}[options.direction]
     best = None
     for mode in modes:

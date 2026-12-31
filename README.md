@@ -8,7 +8,7 @@ Render BloodHound CE graphs as figures for reports.
 
 [Install](#install) · [Gallery](docs/gallery.md) · [Guide](docs/guide.md) · [Themes](docs/themes.md) · [Agents](#agents)
 
-<img src="docs/images/tree.png" width="400" alt="Exchange Admins controls 143 users, 12 groups, 38 computers and Backup Operators">
+<img src="docs/images/tree.png" width="720" alt="Exchange Admins controls 143 users, 12 groups, 38 computers and Backup Operators">
 
 </div>
 
@@ -20,7 +20,13 @@ Render BloodHound CE graphs as figures for reports.
 ## Install
 
 ```sh
-uv tool install git+https://github.com/Adamkadaban/bhshot
+uv tool install bhshot
+```
+
+Or, inside a virtual environment:
+
+```sh
+uv pip install bhshot
 ```
 
 ## Usage

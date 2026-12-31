@@ -6,7 +6,7 @@ All figures below are generated from synthetic graphs in [examples/](../examples
 
 Outbound control from one group (195 objects, folded).
 
-<img src="images/tree.png" width="420" alt="Exchange Admins controls 143 users, 12 groups, 38 computers and Backup Operators">
+<img src="images/tree.png" width="560" alt="Exchange Admins controls 143 users, 12 groups, 38 computers and Backup Operators">
 
 ```sh
 bhshot file examples/object-control.json
