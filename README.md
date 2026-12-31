@@ -73,3 +73,7 @@ Inspired by [AD Miner](https://github.com/AD-Security/AD_Miner). Icons from
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Not affiliated with SpecterOps.
+
+## License
+
+[MIT](LICENSE)

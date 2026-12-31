@@ -18,7 +18,8 @@ classifiers = [
     "Topic :: Multimedia :: Graphics",
 ]
 requires-python = ">=3.11"
-license-files = ["THIRD_PARTY_NOTICES.md", "src/bhshot/fonts/OFL.txt"]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "src/bhshot/fonts/OFL.txt"]
 dependencies = ["typst>=0.13", "fonttools>=4.50"]
 
 [project.urls]
