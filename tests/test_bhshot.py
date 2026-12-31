@@ -198,12 +198,12 @@ def test_hiding_happens_before_paths_are_worked_out(capsys):
 
 def test_redaction_reaches_the_default_filename_and_domain():
     Path("ALICE.json").write_text(json.dumps({
-        "nodes": {"1": {"label": "ALICE@PRIVATE.TEST", "kind": "User"},
+        "nodes": {"1": {"label": "ALICE@HIDDENCORP.TEST", "kind": "User"},
                   "2": {"label": "BOB@PUBLIC.TEST", "kind": "User"}},
         "edges": [{"source": "1", "target": "2", "kind": "GenericAll"}]}))
     assert run("file", "ALICE.json", "--redact", "alice") == 0
     assert Path("redacted.png").exists() and not Path("ALICE.png").exists()
-    assert b"private" not in Path("redacted.png").read_bytes().lower()
+    assert b"hiddencorp" not in Path("redacted.png").read_bytes().lower()
 
 
 def test_selected_starts_never_fold_with_other_objects():
@@ -245,20 +245,20 @@ def test_an_empty_graph_is_an_error(capsys):
 
 def test_redacting_a_domain_hides_it_under_every_object():
     Path("g.json").write_text(json.dumps({
-        "nodes": {"1": {"label": "PRIVATE.TEST", "kind": "Domain"},
-                  "2": {"label": "ALICE@PRIVATE.TEST", "kind": "User"},
+        "nodes": {"1": {"label": "HIDDENCORP.TEST", "kind": "Domain"},
+                  "2": {"label": "ALICE@HIDDENCORP.TEST", "kind": "User"},
                   "3": {"label": "BOB@OTHER.TEST", "kind": "User"}},
         "edges": [{"source": "1", "target": "2", "kind": "Contains"},
                   {"source": "2", "target": "3", "kind": "GenericAll"}]}))
-    assert run("file", "g.json", "--redact", "private.test", "-o", "a.svg") == 0
+    assert run("file", "g.json", "--redact", "hiddencorp.test", "-o", "a.svg") == 0
     painter = _Painter(_redacted("g.json"), themes.load("report"),
                        Options(show_domain=True), "down", 468)
-    assert "private" not in " ".join(painter.paint()[0]).lower()
+    assert "hiddencorp" not in " ".join(painter.paint()[0]).lower()
 
 
 def _redacted(path):
     graph = Graph.from_json(json.loads(Path(path).read_text()))
-    graph.redact(["private.test"])
+    graph.redact(["hiddencorp.test"])
     return graph
 
 
@@ -366,48 +366,48 @@ def test_saving_and_redacting_do_not_mix(capsys):
 
 def test_a_redacted_domain_stays_hidden_after_its_object_is_trimmed(capsys):
     Path("g.json").write_text(json.dumps({
-        "nodes": {"1": {"label": "PRIVATE.TEST", "kind": "Domain"},
-                  "2": {"label": "ALICE@PRIVATE.TEST", "kind": "User"},
-                  "3": {"label": "BOB@PRIVATE.TEST", "kind": "User", "isTierZero": True}},
+        "nodes": {"1": {"label": "HIDDENCORP.TEST", "kind": "Domain"},
+                  "2": {"label": "ALICE@HIDDENCORP.TEST", "kind": "User"},
+                  "3": {"label": "BOB@HIDDENCORP.TEST", "kind": "User", "isTierZero": True}},
         "edges": [{"source": "1", "target": "2", "kind": "Contains"},
                   {"source": "2", "target": "3", "kind": "GenericAll"}]}))
-    result = drawn(capsys, "g.json", "--redact", "private.test", "--from", "alice")
-    assert "private" not in json.dumps(result).lower()
+    result = drawn(capsys, "g.json", "--redact", "hiddencorp.test", "--from", "alice")
+    assert "hiddencorp" not in json.dumps(result).lower()
     painter = _Painter(_redacted("g.json").subgraph({"2", "3"}), themes.load("report"),
                        Options(target={"3"}), "right", 468)
-    assert "private" not in " ".join(painter.paint()[0]).lower()
+    assert "hiddencorp" not in " ".join(painter.paint()[0]).lower()
 
 
 def test_redacting_a_domain_covers_folds_labels_and_ids(capsys):
-    nodes = {str(i): {"label": f"U{i}@PRIVATE.TEST", "kind": "User",
-                      "objectId": f"PRIVATE.TEST-S-1-5-{i}"} for i in range(5)}
-    nodes |= {"d": {"label": "PRIVATE.TEST", "kind": "Domain"},
-              "s": {"label": "CHILD.PRIVATE.TEST", "kind": "Domain"},
-              "w": {"label": "WS01.PRIVATE.TEST", "kind": "Computer"},
-              "x": {"label": "WS02.PRIVATE.TEST", "kind": "Computer",
+    nodes = {str(i): {"label": f"U{i}@HIDDENCORP.TEST", "kind": "User",
+                      "objectId": f"HIDDENCORP.TEST-S-1-5-{i}"} for i in range(5)}
+    nodes |= {"d": {"label": "HIDDENCORP.TEST", "kind": "Domain"},
+              "s": {"label": "CHILD.HIDDENCORP.TEST", "kind": "Domain"},
+              "w": {"label": "WS01.HIDDENCORP.TEST", "kind": "Computer"},
+              "x": {"label": "WS02.HIDDENCORP.TEST", "kind": "Computer",
                     "properties": {"domain": "OTHER.TEST"}},
-              "g": {"label": "PRIVATE.TEST-S-1-5-99", "kind": "Group"},
+              "g": {"label": "HIDDENCORP.TEST-S-1-5-99", "kind": "Group"},
               "r": {"label": "ROOT@OTHER.TEST", "kind": "Group"}}
     edges = [{"source": "r", "target": t, "kind": "GenericAll"} for t in nodes if t != "r"]
     Path("g.json").write_text(json.dumps({"nodes": nodes, "edges": edges}))
     for extra in ([], ["--names"], ["--expand"]):
-        result = drawn(capsys, "g.json", "--redact", "private.test", "--members", "m.csv", *extra)
-        assert "private" not in json.dumps(result).lower()
-        assert "private" not in Path("m.csv").read_text().lower()
+        result = drawn(capsys, "g.json", "--redact", "hiddencorp.test", "--members", "m.csv", *extra)
+        assert "hiddencorp" not in json.dumps(result).lower()
+        assert "hiddencorp" not in Path("m.csv").read_text().lower()
     graph = _redacted("g.json").fold(2)
     painter = _Painter(graph, themes.load("report"), Options(show_domain=True), "right", 468)
-    assert "private" not in " ".join(painter.paint()[0]).lower()
+    assert "hiddencorp" not in " ".join(painter.paint()[0]).lower()
 
 
 def test_a_new_name_cannot_undo_a_redaction(capsys):
     assert run("file", EXAMPLES / "delegation.json", "--redact", "dc01", "--rename",
                "web02=DC01") == 1
     Path("g.json").write_text(json.dumps({
-        "nodes": {"1": {"label": "PRIVATE.TEST", "kind": "Domain"},
+        "nodes": {"1": {"label": "HIDDENCORP.TEST", "kind": "Domain"},
                   "2": {"label": "BOB@OTHER.TEST", "kind": "User"}},
         "edges": [{"source": "1", "target": "2", "kind": "Contains"}]}))
-    assert run("file", "g.json", "--redact", "private.test", "--rename",
-               "bob=BOB@PRIVATE.TEST") == 1
+    assert run("file", "g.json", "--redact", "hiddencorp.test", "--rename",
+               "bob=BOB@HIDDENCORP.TEST") == 1
     assert capsys.readouterr().err
 
 
